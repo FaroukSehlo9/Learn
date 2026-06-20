@@ -1,4 +1,5 @@
-﻿using Learn.API.ActionFilter;
+﻿using Learn.Api.Middleware;
+using Learn.API.ActionFilter;
 using Learn.API.Middleware;
 using Learn.Application.IService;
 using Learn.Application.Mapping;
@@ -232,6 +233,7 @@ namespace Learn.Api
             app.UseAuthentication();
             app.UseAuthorization();
             app.UseSession();
+            app.UseMiddleware<RateLimitingMiddleware>();
             app.UseMiddleware<ErrorHandlerMiddleware>();
 
             app.UseEndpoints(endpoints =>
