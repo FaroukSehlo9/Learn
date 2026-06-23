@@ -1,4 +1,5 @@
-﻿using Learn.Application.Communications;
+﻿using Learn.Api.ActionFilter;
+using Learn.Application.Communications;
 using Learn.Application.DTOS.AuthDTO;
 using Learn.Application.Helpers;
 using Learn.Application.IService;
@@ -10,6 +11,7 @@ namespace Learn.Api.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
+    [LogSensitiveAction]
     public class AuthController : ControllerBase
     {
         private readonly IAuthService _authService;

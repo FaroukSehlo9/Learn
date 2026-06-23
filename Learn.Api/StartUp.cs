@@ -1,4 +1,5 @@
-﻿using Learn.Api.Middleware;
+﻿using Learn.Api.ActionFilter;
+using Learn.Api.Middleware;
 using Learn.API.ActionFilter;
 using Learn.API.Middleware;
 using Learn.Application.IService;
@@ -79,9 +80,16 @@ namespace Learn.Api
 
 
 
+            //add global Filter 
+            #region Global Filter 
+            services.AddControllers(option =>
+            {
+                option.Filters.Add<LogActivityFilter>();
+            });
 
+            #endregion
 
-            services.AddControllers();
+            //services.AddControllers();
             services.AddDbContext<DBContext>(
                  m => m.UseSqlServer(Configuration.GetConnectionString("DefaultConnection")));
             services.AddSwaggerGen(c =>
