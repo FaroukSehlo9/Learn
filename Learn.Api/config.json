@@ -1,0 +1,8 @@
+{
+  "Logining": {
+    "LogLevel": {
+      "Default": "Error"
+    }
+  },
+  "TestKey": "TestValue in config.json"
+}

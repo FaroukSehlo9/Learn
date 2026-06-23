@@ -25,16 +25,20 @@ namespace Learn.Api
 {
       public class Startup
     {
+        
         public Startup(IConfiguration configuration)
         {
+
             Configuration = configuration;
         }
+
 
         public IConfiguration Configuration { get; }
 
         // This method gets called by the runtime. Use this method to add services to the container.
         public void ConfigureServices(IServiceCollection services)
         {
+            
 
             var key = Encoding.ASCII.GetBytes(Configuration["JwtSettings:key"].ToString());
             services.AddAuthentication(auth =>
@@ -77,8 +81,22 @@ namespace Learn.Api
             }));
 
 
+            #region First method  add section from cofigration 
+            ////in this method get craete new object from section in appsettings.json and add it to services as singleton
+            //var attachmentoption =Configuration.GetSection("Attachments").Get<AttachmentOption>(); 
+            //services.AddSingleton(attachmentoption);
+            #endregion
 
-
+            #region Second method  add section from cofigration 
+            //// in this method bind take object for this reason we create one and then path to section in appsettings.json and bind it to this object and add it to services as singleton
+            //var attachmentoption = new AttachmentOption();
+            //Configuration.GetSection("Attachments").Bind(attachmentoption);
+            //services.AddSingleton(attachmentoption);
+            #endregion
+            #region Third  method using optin  add section from cofigration 
+            
+            services.Configure<AttachmentOption>(Configuration.GetSection("Attachments"));
+            #endregion
 
             services.AddControllers();
             services.AddDbContext<DBContext>(
