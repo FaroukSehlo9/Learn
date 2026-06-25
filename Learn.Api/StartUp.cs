@@ -12,6 +12,7 @@ using Learn.InfraStructure.Presistance;
 using Learn.InfraStructure.Reposatories;
 using Learn.InfraStructure.Reposatories.Base;
 using MagicBroom.APIServices.ActionFilter;
+using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Localization;
 using Microsoft.EntityFrameworkCore;
@@ -63,8 +64,9 @@ namespace Learn.Api
                     IssuerSigningKey = new SymmetricSecurityKey(key),
                     ClockSkew = TimeSpan.Zero
                 };
-            });
-
+            })
+            // تم عمل تعليق لـ BasicAuthenticationHandler
+             .AddScheme<AuthenticationSchemeOptions, BasicAuthenticationHandler>("BasicAuthentication", null);
 
 
             services.AddCors(options => options.AddPolicy("DemoCorsPolicy", build =>
@@ -116,6 +118,15 @@ namespace Learn.Api
                     Type = SecuritySchemeType.ApiKey,
                     Scheme = "Bearer"
                 });
+                // تم عمل تعليق لـ Basic Auth في Swagger
+               
+                c.AddSecurityDefinition("Basic", new OpenApiSecurityScheme
+                {
+                    Type = SecuritySchemeType.Http,
+                    Scheme = "basic",
+                    Description = "Input your user and password"
+                });
+                
                 c.AddSecurityRequirement(new OpenApiSecurityRequirement
                 {
                     {
@@ -159,6 +170,7 @@ namespace Learn.Api
             services.AddScoped<IAuthService, AuthService>();
             services.AddScoped<IEmailService, EmailService>();
             services.AddScoped<IUserService, UserService>();
+            services.AddScoped<IProductsService, ProductsService>();
             services.AddAutoMapper(AppDomain.CurrentDomain.GetAssemblies());
 
             //services.AddAutoMapper(typeof(MappingUserProfile));
@@ -189,6 +201,7 @@ namespace Learn.Api
 
             #endregion
 
+           
         }
 
 
@@ -202,6 +215,7 @@ namespace Learn.Api
 
                 app.UseDeveloperExceptionPage();
             }
+            
             app.UseSwagger();
 
             #region Localization Middleware

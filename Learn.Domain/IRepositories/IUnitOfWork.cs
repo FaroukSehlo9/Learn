@@ -12,6 +12,7 @@ namespace Learn.Domain.IRepositories
     {
 
         IRepository<User> User { get; }
+        IRepository<Products> Products { get; }
         int Save();
         Task<int> SaveAsync();
     }

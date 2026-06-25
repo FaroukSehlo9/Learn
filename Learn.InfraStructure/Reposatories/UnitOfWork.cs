@@ -15,11 +15,13 @@ namespace Learn.InfraStructure.Reposatories
     {
         private DBContext context;
         public IRepository<User> User { get; private set; }
+        public IRepository<Products> Products { get; private set; }
 
         public UnitOfWork(DBContext context)
         {
             this.context = context;
             User = new Repository<User>(this.context);
+            Products = new Repository<Products>(this.context);
         }
 
 

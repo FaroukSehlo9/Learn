@@ -14,6 +14,7 @@ namespace Learn.InfraStructure.Presistance
         {
         }
         public virtual DbSet<User> Users { get; set; }
+        public virtual DbSet<Products> Products { get; set; }
 
 
 
